@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreBookRequest extends FormRequest
+{
+    public function authorize()
+    {
+        return true; // cambiar si usas auth
+    }
+
+    public function rules()
+    {
+        return [
+            'book_name' => 'required|string|max:255',
+            'book_author_name' => 'required|string|max:255',
+            'book_price' => 'required|numeric|min:0',
+            'book_stock' => 'required|integer|min:0',
+            'book_status' => 'required|boolean',
+        ];
+    }
+}
